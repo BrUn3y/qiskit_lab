@@ -80,6 +80,11 @@ DAM to skip the scheduled model. `install.sh` installs dependencies and entry
 points in the isolated setup. This smoke check uses only the local wrapper.
 `setup.sh` additionally runs a local Bell smoke test.
 
+The temporary home isolates instructions and entry points. The installer and
+command wrapper still synchronize this checkout's Python environment with
+`--no-dev`. Run them after active development checks finish; `uv sync --locked`
+restores development tools afterward.
+
 For optional native environments, run the profile-specific checks when changing
 that integration. For runtime-image changes, see the container smoke commands.
 Live IBM diagnostics, backend queries, and hardware jobs require configured IBM
