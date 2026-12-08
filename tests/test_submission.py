@@ -328,8 +328,14 @@ def test_zero_matches_can_later_recover_a_visible_job(monkeypatch, tmp_path):
     assert service.jobs.call_count == 2
 
 
-def test_recovered_job_flows_into_existing_reports_and_unacknowledged_notifications(monkeypatch, tmp_path):
-    directory, _ = saved_intent(tmp_path)
+def test_recovery_runbook_tracks_and_acknowledges_the_job_in_its_original_directory(monkeypatch, tmp_path, capsys):
+    output_dir = tmp_path / "hardware-runs"
+    directory, _ = saved_intent(output_dir)
+
+    def run_command(*arguments):
+        assert cli.main([*arguments, "--output-dir", str(output_dir)]) == 0
+        return json.loads(capsys.readouterr().out)
+
     service = Mock(spec=["jobs", "job"])
     job = Mock(job_id=Mock(return_value="found-id"))
     service.jobs.return_value = [job]
@@ -341,20 +347,30 @@ def test_recovered_job_flows_into_existing_reports_and_unacknowledged_notificati
     job.result.return_value = [
         SimpleNamespace(join_data=lambda: SimpleNamespace(get_counts=lambda: {"00": 32, "11": 32}))]
     monkeypatch.setattr(cli, "runtime_service", lambda: service)
-    assert submission.recover_submission(recovery_args(tmp_path))["job_id"] == "found-id"
-    poll = cli.parser().parse_args(["poll-jobs", "--output-dir", str(tmp_path)])
-    result = job_tracking.poll_jobs(poll)
+    recovered = run_command("recover-submission", "test-run")
+    assert recovered["recovery_status"] == "recovered"
+    assert recovered["job_id"] == "found-id"
+    observed = run_command("job", recovered["job_id"])
+    assert observed["status"] == "DONE"
+    assert observed["counts"] == [{"00": 32, "11": 32}]
+    assert Path(observed["artifacts"]) == directory
+    result = run_command("poll-jobs")
     assert result["errors"] == []
     notification, = result["notifications"]
     assert notification["job_id"] == "found-id"
     assert "acknowledged_at" not in notification
     assert Path(notification["report_path"]).is_file()
     saved = (directory / "receipt.json").read_bytes()
-    response = submission.recover_submission(recovery_args(tmp_path))
+    response = run_command("recover-submission", "test-run")
+    assert response["recovery_status"] == "already_tracked"
     assert response["status"] == "DONE"
     assert response["counts"] == [{"00": 32, "11": 32}]
     assert (directory / "receipt.json").read_bytes() == saved
-    assert job_tracking.poll_jobs(poll)["notifications"] == result["notifications"]
+    assert run_command("poll-jobs")["notifications"] == result["notifications"]
+    assert run_command("poll-jobs", "--ack", recovered["job_id"]) == {"notifications": [], "errors": []}
+    assert run_command("poll-jobs")["notifications"] == []
+    queued, = json.loads((output_dir / "job-notifications.json").read_text())
+    assert queued["job_id"] == recovered["job_id"] and queued["acknowledged_at"]
     service.jobs.assert_called_once()
     service.job.assert_called_once_with("found-id")
     job.result.assert_called_once_with(timeout=30)
