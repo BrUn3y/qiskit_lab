@@ -48,18 +48,18 @@ const examples = {
 const byId = (id) => document.getElementById(id);
 let current = "bell";
 const gate = (x, y, label, accent = false) =>
-  `<rect x="${x - 17}" y="${y - 17}" width="34" height="34" fill="${accent ? "#ff5b21" : "#1c1e19"}" stroke="${accent ? "#ff5b21" : "#b2b5a8"}"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="${accent ? "#1c1e19" : "#f2f2ec"}" font-family="PlexMono,monospace" font-size="15">${label}</text>`;
+  `<rect x="${x - 17}" y="${y - 17}" width="34" height="34" fill="${accent ? "var(--accent)" : "var(--surface)"}" stroke="${accent ? "var(--accent)" : "var(--muted)"}"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="${accent ? "var(--on-action)" : "var(--text)"}" font-family="PlexMono,monospace" font-size="15">${label}</text>`;
 const control = (x, from, to) =>
-  `<path d="M${x} ${from}V${to}" stroke="#f2f2ec"/><circle cx="${x}" cy="${from}" r="4" fill="#f2f2ec"/><circle cx="${x}" cy="${to}" r="13" fill="#1c1e19" stroke="#f2f2ec"/><path d="M${x - 13} ${to}h26M${x} ${to - 13}v26" stroke="#f2f2ec"/>`;
+  `<path d="M${x} ${from}V${to}" stroke="var(--text)"/><circle cx="${x}" cy="${from}" r="4" fill="var(--text)"/><circle cx="${x}" cy="${to}" r="13" fill="var(--surface)" stroke="var(--text)"/><path d="M${x - 13} ${to}h26M${x} ${to - 13}v26" stroke="var(--text)"/>`;
 const block = (x, y, width, height, label) =>
-  `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="#1c1e19" stroke="#b2b5a8"/><text x="${x + width / 2}" y="${y + height / 2 + 5}" text-anchor="middle" fill="#f2f2ec" font-family="PlexMono,monospace" font-size="15">${label}</text>`;
+  `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="var(--surface)" stroke="var(--muted)"/><text x="${x + width / 2}" y="${y + height / 2 + 5}" text-anchor="middle" fill="var(--text)" font-family="PlexMono,monospace" font-size="15">${label}</text>`;
 
 function drawCircuit(example) {
   const ys = example.qubits === 3 ? [45, 100, 155] : [45, 110];
   const lines = ys
     .map(
       (y, i) =>
-        `<text x="8" y="${y + 4}" fill="#b2b5a8" font-family="PlexMono,monospace" font-size="12">q${i} |0〉</text><path d="M70 ${y}H365" stroke="#8b8e81"/><rect x="343" y="${y - 14}" width="28" height="28" fill="#1c1e19" stroke="#8b8e81"/><path d="M348 ${y + 5}a9 9 0 0 1 18 0m-9 0 6-10" fill="none" stroke="#f2f2ec"/>`,
+        `<text x="8" y="${y + 4}" fill="var(--muted)" font-family="PlexMono,monospace" font-size="12">q${i} |0〉</text><path d="M70 ${y}H365" stroke="var(--wire)"/><rect x="343" y="${y - 14}" width="28" height="28" fill="var(--surface)" stroke="var(--wire)"/><path d="M348 ${y + 5}a9 9 0 0 1 18 0m-9 0 6-10" fill="none" stroke="var(--text)"/>`,
     )
     .join("");
   byId("circuit-diagram").innerHTML =

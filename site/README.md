@@ -1,7 +1,9 @@
 # Qiskit Lab project website
 
-An English project website inspired by the supplied editorial-grid reference.
-It uses static HTML, CSS, and JavaScript, with no build step or runtime dependencies.
+An English project website styled to feel at home beside the DAM starter-kit catalog.
+The palette, surface, spacing, radii, and focus tokens live in `styles.css`, and the
+playground uses the same palette for its diagrams and charts. The site uses static
+HTML, CSS, and JavaScript, with no build step or runtime dependencies.
 The DAM and Qiskit logos were supplied by the repository owner. They appear as
 “Built on DAM” and “Built with Qiskit” technology credits in the header and footer.
 The project uses its own text wordmark and QL favicon, separate from these credits.
