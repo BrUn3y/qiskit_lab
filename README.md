@@ -221,28 +221,9 @@ GitHub Enterprise catalog is a separate operator-configured capability.
 
 ## Connect IBM Quantum Platform
 
-The first response in a new chat checks the connection. If the account is missing, Qiskit Lab asks you to configure your API key, shows the hidden-entry command, and offers local simulation. It reuses an account that already works. The installer adds these instructions to `~/AGENTS.md` and a native `@AGENTS.md` import to `~/CLAUDE.md`, preserving existing owner instructions in both files. Claude Code can load the startup rules before its first response, as can harnesses that load `AGENTS.md` directly.
-
-1. Open **Qiskit Lab** in [DAM](https://dam.res.ibm.com/) and open its **Terminal**.
-2. Run the `setup_command` returned by onboarding yourself in that terminal.
-   It includes the actual checkout path. Equivalently, from that checkout run:
-
-   ```sh
-   uv run --locked python scripts/dam/configure-quantum.py
-   ```
-
-3. Enter your instance CRN and API key from [IBM Quantum Platform](https://quantum.cloud.ibm.com/). The API key uses a hidden prompt. The program verifies QPU access before saving the SDK account in `~/.qiskit/qiskit-ibm.json` with permissions `600`.
-4. Return to chat and say: **“Verify the IBM Quantum Platform connection and show my available QPUs.”**
-
-Do not paste the key into chat or commit it to Git. The owner runs credential setup directly. DAM chat password fields also enter the transcript as plain text. DAM `custom-header` connections provide placeholders and cannot insert an API key into IBM IAM's form body. This kit therefore uses a persistent IBM Quantum SDK account. The API key remains on the agent's private disk and must be treated as an agent credential.
-
-| Value | Environment variable |
-|---|---|
-| IBM Quantum API key | `QISKIT_IBM_TOKEN` |
-| Supported API-key alias | `QISKIT_IBM_RUNTIME_APIKEY` |
-| Instance CRN | `QISKIT_IBM_INSTANCE` |
-
-The welcome message names these variables. Hidden setup saves the SDK account, so setting variables is optional. If you choose environment configuration, the variables must reach the tool process; exporting them in a separate terminal alone does not configure the chat's tools. The instance also accepts `QISKIT_IBM_RUNTIME_INSTANCE` as an alias. Tools use the `ibm_quantum_platform` channel. Available QPUs depend on the account, instance and region.
+IBM access is optional. Start with the [local quickstart](#quick-start-local-simulation)
+if you do not need hardware. In DAM, onboarding reuses a working account or
+offers the owner [hidden Terminal setup and credential guidance](docs/hardware-runbook.md#configure-ibm-access).
 
 ## Use the chat
 
@@ -260,68 +241,19 @@ dam run 'Qiskit Lab' -p 'Create a Bell state and simulate it with 1024 shots'
 dam chat 'Qiskit Lab'
 ```
 
-Simulation is the default. When you request real hardware, the agent submits one job and returns its ID without waiting through the entire queue. Query the same ID later. The default QPU execution limit is 300 seconds per job; it does not limit cost or queue time. A missing submission response is not proof that IBM rejected the job. Never retry a hardware submission automatically.
+Simulation is the default. Before explicitly authorizing a hardware job,
+follow the [pre-submission checklist](docs/hardware-runbook.md#before-submitting).
 
 ### Recover an uncertain submission
 
-Before the single `sampler.run()` call, hardware execution atomically saves and
-syncs `submission-intent.json` and `receipt.json` in the run's artifact directory.
-They record the `run_id`, a full random UUID submission identifier, intent time,
-backend, shots, execution limit, source-circuit identity, ISA statistics and SDK
-versions. The job receives both `qiskit-lab-dam` and the unique
-`qiskit-lab-run-<submission-uuid>` tag. No credentials or SDK options/exception
-bodies are saved.
-
-If the response or job ID is lost, the CLI exits 1 with
-`submission_outcome: "unknown"`, the run ID, public tags and recovery instructions. An abrupt process
-exit can leave the same unknown state on disk. Use the saved run ID, original
-output directory, and original IBM instance:
-
-```sh
-uv run --locked qiskit-lab recover-submission RUN_ID --output-dir artifacts/dam
-```
-
-Recovery only reads IBM's job list, filtering by both tags and the backend,
-across pending and terminal states. It never submits, resubmits, cancels, retags,
-waits for results or acknowledges notifications. It writes local tracking files:
-
-- `no_match`: no job is visible in the active instance yet. This does **not**
-  prove submission failed; tags can take time to appear or the selected instance
-  may differ. Repeat this read-only command later. Do not automatically retry.
-- `recovered`: exactly one job matches. Its accepted ID is durably saved before
-  returning and becomes eligible for the existing `job` / `poll-jobs` workflow.
-- `ambiguous`: at least two jobs match. Up to two candidate IDs are returned and
-  saved in `submission-recovery.json`; none is selected automatically. Inspect
-  those existing IDs before deciding what to do.
-- `already_tracked`: the ID is already saved. No IBM query is made; completed
-  receipts, counts, reports and acknowledgement state remain unchanged.
-- `query_error`: the query was unavailable, not an empty result. The CLI exits 1
-  with a safe exception class and keeps the unknown intent for later recovery.
-
-A successful recovery command exits 0 even for `no_match` or `ambiguous`; inspect
-`recovery_status`, not just the exit code. Recovery serializes receipt repairs
-with job polling and refuses a run whose submitter is still active. It is a
-manual command, not a new automatic poll or retry schedule.
-Reusing a saved run's submission intent is refused, including after interruption;
-only the read-only recovery path can resume its tracking.
-
-Accepted IDs are saved in both the journal and receipt before any status/result
-request. If one tracking file cannot be updated, the other retains the ID and
-the CLI exits 1 with that ID; recovery can repair a missing receipt from the
-journal. Preserve both files. If both writes fail, keep the returned ID and fix
-storage; the original unique-tag intent remains the fallback. Sync/atomic-rename
-guarantees depend on the local filesystem and do not survive loss of that
-filesystem. This is recovery assistance, not an IBM idempotency guarantee.
-
-Historical runs without an intent or unique tag remain usable with `job JOB_ID`
-and `poll-jobs`. They cannot be uniquely recovered by this command: manually
-inspect existing `qiskit-lab-dam` jobs before any owner-authorized retry.
+Do not resubmit after a lost response. The [hardware troubleshooting guide](docs/hardware-runbook.md#troubleshooting)
+routes known job IDs to status checks and uncertain submissions to run-ID recovery.
 
 ## Automatic HTML job reports
 
-Every completed simulation, QAOA experiment and terminal hardware job produces
-`<job-or-run-id>-<circuit-description>.html` alongside its JSON, QASM and PNG
-artifacts. For example, a Bell job produces `JOB_ID-bell-circuit.html`.
+Completed simulations, QAOA experiments, and terminal hardware jobs can produce
+`<job-or-run-id>-<circuit-description>.html` when the required data is available
+and rendering succeeds. For example, a Bell job produces `JOB_ID-bell-circuit.html`.
 The agent automatically displays the report as a rendered DAM HTML artifact and
 includes its artifact and workspace file links. If artifact publication is
 unavailable, it explains that limitation and preserves the downloadable report.
@@ -344,36 +276,10 @@ author's source. Older jobs without a saved script say it is unavailable.
 QAOA reports also include the optimization trace and exact
 classical comparison. Missing IBM metadata is marked unavailable.
 
-For IBM hardware, submission still returns immediately. The native kit declares
-**Qiskit Lab job reports**, a DAM schedule that checks tracked jobs every **two
-minutes**; the private CLI deployer creates its equivalent. The native precheck
-uses `bash ~/.local/bin/qiskit-lab-dam poll-jobs --precheck`, so it works wherever
-the platform seeds the checkout. It queries existing IDs and writes final HTML when DONE,
-ERROR or CANCELLED; it invokes the model only when a report needs to be announced.
-No report step submits another hardware job. Failed/cancelled jobs receive a
-status report without fabricated counts. Report delivery appears in the DAM
-scheduled run; instant delivery into the original chat is not guaranteed.
-
-The schedule uses persistent notifications: after publishing each report artifact
-and presenting its link,
-the agent acknowledges that ID. An interrupted delivery remains pending. Network
-or result-download errors keep the job eligible for the next poll. DAM must be
-running and its schedule enabled for automatic checks. Detection occurs at the
-next successful poll, not at the exact moment IBM finishes.
-
-```sh
-# Inspect one existing job and create its report if it has ended.
-uv run --locked qiskit-lab job JOB_ID
-# Check all tracked jobs, generate completed reports, and list pending links.
-uv run --locked qiskit-lab poll-jobs
-# After delivering a report to the owner, acknowledge its notification.
-uv run --locked qiskit-lab poll-jobs --ack JOB_ID
-```
-
-The default tracked directory is `artifacts/dam/`. If you use a custom hardware
-`--output-dir`, use that directory for subsequent job queries and polling and
-configure the schedule to match. Reports contain only explicitly recorded job
-data; account files and credentials are never embedded.
+The native kit declares the **Qiskit Lab job reports** schedule; the private CLI
+deployer creates its equivalent. See [tracking and delivery](docs/hardware-runbook.md#track-and-deliver-an-existing-job)
+for manual polling, interrupted runs, and acknowledgement after delivery.
+Reports contain only recorded job data, not account files or credentials.
 
 Report styles and fonts ship inside the Python wheel. Node.js is only needed to
 rebuild these checked-in frontend assets, not to run or open reports:
@@ -604,27 +510,9 @@ Normal comparisons return `compatibility.verified: true`.
 
 ### IBM-only commands
 
-The following commands contact IBM and require the account configuration above.
-Replace `ibm_BACKEND` and `JOB_ID` with actual values. Do not include them in an
-offline smoke test:
-
-```sh
-scripts/dam/quantum doctor --online
-scripts/dam/quantum backends
-scripts/dam/quantum backend ibm_BACKEND --dashboard
-scripts/dam/quantum job JOB_ID --output artifacts/dam/job.json
-```
-
-**Only when you deliberately authorize one potentially billable QPU job:**
-
-```sh
-scripts/dam/quantum execute --qasm docs/examples/bell.qasm --hardware --shots 1024
-```
-
-A named backend also requires `--hardware`. Never automatically retry a
-submission after an uncertain response. See the job-retrieval and report
-instructions above. Offline tests use mocks for hardware contracts; passing CI
-does not establish real IBM connectivity or execute a QPU job.
+See the [hardware runbook](docs/hardware-runbook.md) for access checks, job
+submission, and recovery commands. Offline tests use mocks for hardware
+contracts; passing CI does not establish IBM connectivity or run a QPU job.
 
 ## Safe error diagnostics
 
@@ -654,16 +542,8 @@ and `report_next_step`; PNG failures retain `dashboard_error` and add
 errors similarly add safe categories and actions, cleared on recovery.
 Consumers should tolerate these additive fields.
 
-Once hardware submission starts, any failure warning still requires inspecting
-existing IBM jobs tagged `qiskit-lab-dam` before retrying. A lost response is not
-proof of rejection, including when the underlying exception resembles a local
-dependency failure or when saving an accepted ID fails. There are no automatic
-submission retries. The structured run/job IDs and submission outcome remain in
-failure responses. Use the existing `recover-submission` command for an ambiguous
-run, and query an already accepted ID again after download failures. Storage
-failures before the submission call explicitly remain `not_attempted`, without
-claiming a job may have been accepted. These diagnostics preserve the existing
-submission-recovery and result-persistence features; they do not prove live IBM access.
+For hardware-specific fields, safe next actions, and why a lost response is
+not a rejection, use the [troubleshooting guide](docs/hardware-runbook.md#troubleshooting).
 
 ## Update an existing deployment
 
