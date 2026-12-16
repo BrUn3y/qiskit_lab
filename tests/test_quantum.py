@@ -1,3 +1,4 @@
+import math
 from pathlib import Path
 from runpy import run_path
 from types import SimpleNamespace
@@ -6,6 +7,7 @@ from unittest.mock import Mock
 import pytest
 from qiskit import QuantumCircuit, qasm3
 from qiskit.providers.fake_provider import GenericBackendV2
+from qiskit.quantum_info import Statevector
 from qiskit_ibm_runtime.options import SamplerOptions
 
 from qiskit_lab import cli as quantum
@@ -36,6 +38,14 @@ def test_algorithms_execute_offline(example, expected, tmp_path, offline):
     rebuilt = run_path(result['qiskit_path'])['circuit']
     assert rebuilt == quantum.example_circuit(example)
     assert not offline.called
+
+
+@pytest.mark.parametrize("example,qubits", [("bell", 2), ("ghz", 3), ("ghz", 5)])
+def test_bell_and_ghz_prepare_the_coherent_plus_state(example, qubits):
+    circuit = quantum.example_circuit(example, qubits).remove_final_measurements(inplace=False)
+    prepared = Statevector.from_instruction(circuit)
+    expected = Statevector.from_label("0" * qubits) + Statevector.from_label("1" * qubits)
+    assert prepared.equiv(expected * (1 / math.sqrt(2)))
 
 
 @pytest.mark.parametrize("version", [2, 3])
@@ -183,7 +193,8 @@ def test_qaoa_reuses_original_engine_offline(tmp_path, offline):
                                         "--output-dir", str(tmp_path)])
     response = quantum.qaoa(args)
     assert response["exact_cut"] == 4
-    assert response["approximation_ratio"] > .9
+    assert response["expected_cut"] == pytest.approx(15 / 4, abs=1e-12)
+    assert response["approximation_ratio"] == pytest.approx(15 / 16, abs=1e-12)
     assert response["best_bitstring"] in response["counts"]
     assert sum(response["counts"].values()) == 256
     assert Path(response["dashboard_path"]).exists()
