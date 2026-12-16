@@ -6,10 +6,10 @@ import platform
 import sys
 
 PROFILES = {
-    "sqd": {"qiskit": "2.6.2", "qiskit-addon-sqd": "0.14.1", "pyscf": "2.15.0"},
-    "fermionic": {"qiskit": "2.6.2", "qiskit-fermions": "0.4.1"},
+    "sqd": {"qiskit": "2.6.3", "qiskit-addon-sqd": "0.14.1", "pyscf": "2.15.0"},
+    "fermionic": {"qiskit": "2.6.3", "qiskit-fermions": "0.4.1"},
     "fermionic-sim": {
-        "qiskit": "2.6.2", "qiskit-fermions": "0.4.1", "ffsim": "0.0.86", "pyscf": "2.15.0",
+        "qiskit": "2.6.3", "qiskit-fermions": "0.4.1", "ffsim": "0.0.86", "pyscf": "2.15.0",
     },
 }
 
