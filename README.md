@@ -535,6 +535,10 @@ scripts/dam/quantum qaoa --request 'QAOA Max-Cut on a 5-node graph'
 
 Grover uses two qubits and marked state `11`; Deutsch–Jozsa uses a balanced oracle. The model can develop other circuits and export them to QASM. The local simulator supports up to 20 qubits; memory grows exponentially, so this limit is not a resource guarantee. Joint counts preserve correlations between registers. Compare distributions for the same circuit and register order. Artifacts are saved in `artifacts/dam/<run>/`.
 
+See the [experiment validation reference](docs/experiment-validation.md) for
+offline reproduction commands, theoretical checks, and what the results do and
+do not establish.
+
 ### Recovering presentation failures
 
 Local `execute` and `qaoa` persist completed counts, scientific metadata, seed,
