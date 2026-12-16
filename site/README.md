@@ -26,6 +26,10 @@ website changes reach `main`. GitHub Pages must use the GitHub Actions source.
 Deployment adds content versions to the stylesheet and script URLs so browsers
 load the matching assets after an update.
 
+Link previews use the Open Graph tags in `index.html` and the 1200 × 630 PNG
+at `assets/qiskit-lab-preview.png`. Keep the preview image URL absolute and the
+declared dimensions and alt text in sync with the image.
+
 The DAM setup instructions follow the catalog workflow: **Starter kits → Research
 → Qiskit Lab → Use this starter kit**. The owner-supplied animated walkthrough
 appears beneath the instructions. Its pause control and reduced-motion
