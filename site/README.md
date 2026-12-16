@@ -1,14 +1,17 @@
 # Qiskit Lab project website
 
-An English project website styled to feel at home beside the DAM starter-kit catalog.
+An English project website inspired by the public DAM landing page. The opening
+section pairs lightweight typography and an outlined action with an original
+geometric backdrop and the Qiskit Lab state-space visualization. It does not
+embed DAM, use its sign-in flow, or require an account to explore the site.
 The palette, surface, spacing, radii, and focus tokens live in `styles.css`, and the
 playground uses the same palette for its diagrams and charts. The site uses static
 HTML, CSS, and JavaScript, with no build step or runtime dependencies.
 The DAM and Qiskit logos were supplied by the repository owner. They appear as
 “Built on DAM” and “Built with Qiskit” technology credits in the header and footer.
 The project uses its own text wordmark and QL favicon, separate from these credits.
-IBM Plex fonts are
-self-hosted; their license is in `assets/PLEX-LICENSE.txt`.
+IBM Plex fonts are self-hosted; their license is in `assets/PLEX-LICENSE.txt`.
+The Latin IBM Plex Sans Light font comes from `@ibm/plex` version `6.4.0`.
 
 Preview from the repository root:
 
