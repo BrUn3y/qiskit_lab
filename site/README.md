@@ -9,7 +9,8 @@ playground uses the same palette for its diagrams and charts. The site uses stat
 HTML, CSS, and JavaScript, with no build step or runtime dependencies.
 The DAM and Qiskit logos were supplied by the repository owner. They appear as
 “Built on DAM” and “Built with Qiskit” technology credits in the footer.
-The project uses its own text wordmark and QL favicon, separate from these credits.
+The project uses its own text wordmark and a favicon inspired by the entanglement
+artwork. The PNG version also serves as the Apple touch icon.
 The header repository link uses the GitHub mark from Primer Octicons.
 IBM Plex fonts are self-hosted; their license is in `assets/PLEX-LICENSE.txt`.
 The Latin IBM Plex Sans Light font comes from `@ibm/plex` version `6.4.0`.
