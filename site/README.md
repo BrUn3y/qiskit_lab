@@ -1,15 +1,15 @@
 # Qiskit Lab project website
 
 An English project website inspired by the public DAM landing page. The opening
-section pairs lightweight typography and an outlined action with an original
-geometric backdrop and the Qiskit Lab state-space visualization. It does not
-embed DAM, use its sign-in flow, or require an account to explore the site.
+section pairs lightweight typography with an outlined action. It does not embed
+DAM, use its sign-in flow, or require an account to explore the site.
 The palette, surface, spacing, radii, and focus tokens live in `styles.css`, and the
 playground uses the same palette for its diagrams and charts. The site uses static
 HTML, CSS, and JavaScript, with no build step or runtime dependencies.
 The DAM and Qiskit logos were supplied by the repository owner. They appear as
-“Built on DAM” and “Built with Qiskit” technology credits in the header and footer.
+“Built on DAM” and “Built with Qiskit” technology credits in the footer.
 The project uses its own text wordmark and QL favicon, separate from these credits.
+The header repository link uses the GitHub mark from Primer Octicons.
 IBM Plex fonts are self-hosted; their license is in `assets/PLEX-LICENSE.txt`.
 The Latin IBM Plex Sans Light font comes from `@ibm/plex` version `6.4.0`.
 
@@ -27,8 +27,8 @@ load the matching assets after an update.
 
 The DAM setup instructions follow the catalog workflow: **Starter kits → Research
 → Qiskit Lab → Use this starter kit**. The owner-supplied animated walkthrough
-appears beneath the instructions. Its pause control uses a still frame; the site
-animation control and reduced-motion preferences also pause it.
+appears beneath the instructions. Its pause control and reduced-motion
+preferences use a still frame.
 
 The playground illustrates fixed, ideal Bell, GHZ, and two-qubit Grover circuits.
 It uses analytically specified probabilities and `Math.random()` to draw 1,024
@@ -37,5 +37,5 @@ are not scientific receipts or hardware results. The Grover diagram groups its
 phase oracle and diffusion operator into logical blocks.
 
 The page includes keyboard-accessible tabs, native FAQ disclosures, a mobile
-navigation menu, clipboard actions, and a global animation pause control.
+navigation menu, and clipboard actions.
 Operating-system reduced-motion preferences disable animated effects.

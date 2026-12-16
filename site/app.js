@@ -225,49 +225,27 @@ window.matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
 });
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let paused = reducedMotion.matches;
-let walkthroughPaused = false;
+let walkthroughPaused = reducedMotion.matches;
 function updateWalkthrough() {
-  const still = paused || walkthroughPaused;
   const illustration = byId("walkthrough-image");
   const controls = byId("walkthrough-toggle");
   const walkthrough = byId("setup-walkthrough");
   if (!illustration || !controls || !walkthrough) return;
   const source =
-    still || walkthrough.hidden
+    walkthroughPaused || walkthrough.hidden
       ? illustration.dataset.poster
       : illustration.dataset.animation;
   if (illustration.getAttribute("src") !== source) illustration.src = source;
-  controls.setAttribute("aria-pressed", String(still));
-  controls.textContent = still ? "Play GIF ▷" : "Pause GIF Ⅱ";
+  controls.setAttribute("aria-pressed", String(walkthroughPaused));
+  controls.textContent = walkthroughPaused ? "Play GIF ▷" : "Pause GIF Ⅱ";
 }
 byId("walkthrough-toggle")?.addEventListener("click", () => {
-  if (paused) {
-    paused = false;
-    walkthroughPaused = false;
-    updateMotion();
-  } else {
-    walkthroughPaused = !walkthroughPaused;
-    updateWalkthrough();
-  }
-});
-function updateMotion() {
-  document.documentElement.classList.toggle("motion-paused", paused);
-  byId("motion-toggle").setAttribute("aria-pressed", String(paused));
-  byId("motion-toggle").setAttribute(
-    "aria-label",
-    paused ? "Resume animations" : "Pause animations",
-  );
-  byId("motion-toggle").textContent = paused ? "▷" : "Ⅱ";
+  walkthroughPaused = !walkthroughPaused;
   updateWalkthrough();
-}
-byId("motion-toggle").addEventListener("click", () => {
-  paused = !paused;
-  updateMotion();
 });
 reducedMotion.addEventListener("change", (event) => {
-  paused = event.matches;
-  updateMotion();
+  walkthroughPaused = event.matches;
+  updateWalkthrough();
 });
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
   document.documentElement.classList.add("js-motion");
@@ -286,5 +264,5 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
     .forEach((element) => observer.observe(element));
 }
 byId("year").textContent = new Date().getFullYear();
-updateMotion();
+updateWalkthrough();
 chooseExample("bell");
