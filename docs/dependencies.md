@@ -15,11 +15,13 @@ and a fresh interpreter with the import blocked. No IBM service or QPU is needed
 
 ## Compatible updates
 
-Use targeted updates, rather than resolving every transitive dependency:
+Use targeted updates, rather than resolving every transitive dependency. When
+upgrading Qiskit, update its optional constraint and the versions reported by
+`doctor` before regenerating the optional lock:
 
 ```sh
-uv lock --upgrade-package qiskit==2.6.2 --upgrade-package numpy==2.4.6 \
-  --upgrade-package matplotlib==3.11.2 --upgrade-package ruff==0.17.4
+uv lock --upgrade-package qiskit==2.6.3 --upgrade-package ruff==0.17.7
+uv lock --project environments/optional --upgrade-package qiskit==2.6.3
 uv sync --locked
 uv pip check
 uv run --locked pytest -q
