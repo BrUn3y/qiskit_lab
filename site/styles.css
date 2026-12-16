@@ -244,14 +244,13 @@ p {
 }
 .hero {
   display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   grid-template-rows: 1fr auto;
-  justify-items: center;
   align-items: center;
-  gap: 36px;
+  gap: 36px clamp(32px, 6vw, 88px);
   min-height: min(640px, calc(100svh - var(--header-height)));
-  padding: 56px var(--edge) 24px;
+  padding: 56px var(--pad) 24px;
   border-bottom: 1px solid var(--border);
-  text-align: center;
 }
 .section-kicker {
   color: var(--muted);
@@ -271,7 +270,7 @@ p {
 }
 .hero-copy > p {
   max-width: 450px;
-  margin: 24px auto 0;
+  margin: 24px 0 0;
   font-size: 18px;
   line-height: 1.5;
   color: var(--muted);
@@ -280,7 +279,7 @@ p {
   display: grid;
   gap: 10px;
   max-width: 320px;
-  margin: 24px auto 0;
+  margin: 24px 0 0;
 }
 .hero-actions .button {
   justify-content: center;
@@ -301,6 +300,77 @@ p {
 }
 .hero-secondary:hover {
   text-decoration: underline;
+}
+.hero-circuits {
+  min-width: 0;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  text-align: left;
+}
+.hero-circuits figcaption,
+.circuit-sketch-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.hero-circuits figcaption {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+}
+.hero-circuits .mono {
+  color: var(--muted);
+  font-weight: 400;
+}
+.circuit-sketch {
+  padding: 16px 20px;
+}
+.circuit-sketch + .circuit-sketch {
+  border-top: 1px solid var(--border);
+}
+.circuit-sketch-label {
+  font-size: 14px;
+}
+.circuit-sketch svg {
+  width: 100%;
+  max-width: 348px;
+  margin: 8px auto;
+  font: 12px var(--mono);
+}
+.sketch-wires {
+  fill: none;
+  stroke: var(--wire);
+}
+.sketch-inputs {
+  fill: var(--muted);
+}
+.sketch-connector {
+  fill: none;
+  stroke: var(--accent);
+}
+.sketch-control {
+  fill: var(--accent);
+}
+.sketch-target,
+.sketch-gate {
+  fill: var(--surface);
+  stroke: var(--accent);
+}
+.sketch-gate {
+  fill: var(--accent-soft);
+}
+.sketch-gate-label {
+  fill: var(--text);
+  text-anchor: middle;
+}
+.hero-circuits .circuit-sketch-state {
+  color: var(--accent-hover);
+  font-size: 12px;
+  text-align: center;
 }
 .button {
   min-height: 49px;
@@ -355,6 +425,8 @@ p {
 }
 .hero-learn {
   display: flex;
+  grid-column: 1 / -1;
+  justify-self: center;
   align-items: center;
   gap: 8px;
   min-height: 36px;
@@ -1367,6 +1439,19 @@ details > p {
     margin-left: 0;
   }
 }
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 480px);
+    grid-template-rows: auto;
+    justify-content: center;
+    min-height: auto;
+    text-align: center;
+  }
+  .hero-copy > p,
+  .hero-actions {
+    margin-inline: auto;
+  }
+}
 @media (max-width: 640px) {
   :root {
     --edge: 24px;
@@ -1379,9 +1464,6 @@ details > p {
   }
   .wordmark > span {
     font-size: 28px;
-  }
-  .hero {
-    min-height: auto;
   }
   .menu-toggle span {
     font-size: 20px;

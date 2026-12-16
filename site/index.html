@@ -24,7 +24,7 @@
     />
     <meta
       property="og:image:alt"
-      content="Qiskit Lab’s dark landing page with the headline Think quantum. Build real."
+      content="Qiskit Lab’s dark landing page with Bell and GHZ circuit illustrations."
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link
@@ -105,6 +105,59 @@
               >
             </div>
           </div>
+          <figure class="hero-circuits">
+            <figcaption>
+              Entanglement circuits <span class="mono">Ideal states</span>
+            </figcaption>
+            <div class="circuit-sketch">
+              <div class="circuit-sketch-label">
+                <strong>Bell state</strong><span class="mono">2 qubits</span>
+              </div>
+              <svg viewBox="0 0 284 60" role="img" aria-labelledby="hero-bell-title">
+                <title id="hero-bell-title">
+                  Hadamard on qubit 0, then controlled-X from qubit 0 to qubit 1
+                </title>
+                <path class="sketch-wires" d="M38 15h236M38 45h236" />
+                <g class="sketch-inputs">
+                  <text x="2" y="19">q0</text>
+                  <text x="2" y="49">q1</text>
+                </g>
+                <path class="sketch-connector" d="M161 15v30" />
+                <circle class="sketch-control" cx="161" cy="15" r="4" />
+                <circle class="sketch-target" cx="161" cy="45" r="8" />
+                <path class="sketch-connector" d="M157 45h8m-4-4v8" />
+                <rect class="sketch-gate" x="80" y="4" width="24" height="22" rx="3" />
+                <text class="sketch-gate-label" x="92" y="19">H</text>
+              </svg>
+              <p class="circuit-sketch-state mono">(|00⟩ + |11⟩) / √2</p>
+            </div>
+            <div class="circuit-sketch">
+              <div class="circuit-sketch-label">
+                <strong>GHZ state</strong><span class="mono">3 qubits</span>
+              </div>
+              <svg viewBox="0 0 284 90" role="img" aria-labelledby="hero-ghz-title">
+                <title id="hero-ghz-title">
+                  Hadamard on qubit 0, then controlled-X from qubit 0 to qubit 1
+                  and from qubit 1 to qubit 2
+                </title>
+                <path class="sketch-wires" d="M38 15h236M38 45h236M38 75h236" />
+                <g class="sketch-inputs">
+                  <text x="2" y="19">q0</text>
+                  <text x="2" y="49">q1</text>
+                  <text x="2" y="79">q2</text>
+                </g>
+                <path class="sketch-connector" d="M161 15v30M230 45v30" />
+                <circle class="sketch-control" cx="161" cy="15" r="4" />
+                <circle class="sketch-control" cx="230" cy="45" r="4" />
+                <circle class="sketch-target" cx="161" cy="45" r="8" />
+                <circle class="sketch-target" cx="230" cy="75" r="8" />
+                <path class="sketch-connector" d="M157 45h8m-4-4v8M226 75h8m-4-4v8" />
+                <rect class="sketch-gate" x="80" y="4" width="24" height="22" rx="3" />
+                <text class="sketch-gate-label" x="92" y="19">H</text>
+              </svg>
+              <p class="circuit-sketch-state mono">(|000⟩ + |111⟩) / √2</p>
+            </div>
+          </figure>
           <a class="hero-learn" href="#capabilities"
             >Learn more <span aria-hidden="true">⌄</span></a
           >
@@ -591,6 +644,16 @@ uv run --locked qiskit-lab execute --example bell --shots 256</code></pre>
               <h2 id="faq-heading">Good questions.</h2>
             </div>
             <div class="faq-items">
+              <details>
+                <summary>
+                  How do I get started?<span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  Open the Qiskit Lab starter kit in DAM. For hardware access,
+                  configure your IBM Quantum Platform API key and instance CRN
+                  in the DAM Terminal.
+                </p>
+              </details>
               <details>
                 <summary>
                   Do I need access to a quantum computer?<span
