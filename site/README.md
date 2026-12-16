@@ -1,8 +1,8 @@
 # Qiskit Lab project website
 
 An English project website inspired by the public DAM landing page. The opening
-section pairs lightweight typography and an outlined action with static Bell
-and GHZ circuit illustrations. It does not embed DAM, use its sign-in flow,
+section pairs lightweight typography and an outlined action with an abstract
+illustration inspired by entanglement. It does not embed DAM, use its sign-in flow,
 or require an account to explore the site.
 The palette, surface, spacing, radii, and focus tokens live in `styles.css`, and the
 playground uses the same palette for its diagrams and charts. The site uses static

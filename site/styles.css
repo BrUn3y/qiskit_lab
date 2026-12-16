@@ -301,76 +301,11 @@ p {
 .hero-secondary:hover {
   text-decoration: underline;
 }
-.hero-circuits {
-  min-width: 0;
-  margin: 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-panel);
-  text-align: left;
-}
-.hero-circuits figcaption,
-.circuit-sketch-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-}
-.hero-circuits figcaption {
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
-  font-weight: 600;
-}
-.hero-circuits .mono {
-  color: var(--muted);
-  font-weight: 400;
-}
-.circuit-sketch {
-  padding: 16px 20px;
-}
-.circuit-sketch + .circuit-sketch {
-  border-top: 1px solid var(--border);
-}
-.circuit-sketch-label {
-  font-size: 14px;
-}
-.circuit-sketch svg {
+.hero-artwork {
+  justify-self: center;
   width: 100%;
-  max-width: 348px;
-  margin: 8px auto;
-  font: 12px var(--mono);
-}
-.sketch-wires {
-  fill: none;
-  stroke: var(--wire);
-}
-.sketch-inputs {
-  fill: var(--muted);
-}
-.sketch-connector {
-  fill: none;
-  stroke: var(--accent);
-}
-.sketch-control {
-  fill: var(--accent);
-}
-.sketch-target,
-.sketch-gate {
-  fill: var(--surface);
-  stroke: var(--accent);
-}
-.sketch-gate {
-  fill: var(--accent-soft);
-}
-.sketch-gate-label {
-  fill: var(--text);
-  text-anchor: middle;
-}
-.hero-circuits .circuit-sketch-state {
-  color: var(--accent-hover);
-  font-size: 12px;
-  text-align: center;
+  max-width: 480px;
+  height: auto;
 }
 .button {
   min-height: 49px;
