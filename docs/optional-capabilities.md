@@ -11,7 +11,7 @@ that environment, which can remove packages absent from its lock.
 `environments/optional/` is a separate, non-workspace uv project with its own
 committed `uv.lock` (including transitive versions, wheel URLs and hashes). It
 installs the current checkout of qiskit-lab as an editable local dependency.
-It supports the same Python 3.11-3.13 range and pins Qiskit 2.6.2 to match the
+It supports the same Python 3.11-3.13 range and pins Qiskit 2.6.3 to match the
 base SDK and the qiskit-fermions 0.4.1 ABI requirement, `qiskit>=2.5,<2.7`.
 The base's direct runtime packages and SciPy are also constrained to their root
 lock versions. Other optional-environment transitives are determined by its own
