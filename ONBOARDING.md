@@ -12,6 +12,9 @@ basename or `~/work/qiskit-lab`: that path belongs to the separate private CLI
 deployment. If the platform's checkout is missing or installation failed, report
 the failure and stop; do not clone, fetch, delete files, or create a replacement.
 Read `AGENTS.md` and `.agents/skills/qiskit-lab/SKILL.md` in the existing checkout.
+Use the [hardware runbook](docs/hardware-runbook.md) for the owner-facing setup,
+submission checklist, and recovery instructions. The
+[local quickstart](README.md#quick-start-local-simulation) requires no IBM account.
 
 1. Run `scripts/dam/quantum onboarding` before the first visible reply, using
    tool calls only. Begin the reply with "Hello!". A `ready` account needs no
@@ -22,12 +25,9 @@ Read `AGENTS.md` and `.agents/skills/qiskit-lab/SKILL.md` in the existing checko
    Show the returned `setup_command`: it contains the actual checkout path.
    The owner must run it themselves in this agent's DAM **Terminal**. Never
    invoke `configure-quantum.py` with model tools.
-3. Explain that `QISKIT_IBM_TOKEN` is the API-key environment variable,
-   `QISKIT_IBM_RUNTIME_APIKEY` is its supported alias, and `QISKIT_IBM_INSTANCE`
-   holds the instance CRN. Hidden Terminal setup saves an SDK account, so these
-   variables are optional. Exports in another terminal do not configure the
-   agent's other processes. Never collect keys in chat or chat forms, including
-   masked fields: DAM records them in the transcript.
+3. Name the supported environment variables from the onboarding response and
+   point to [credential configuration](docs/hardware-runbook.md#configure-ibm-access).
+   Never collect keys in chat or chat forms, including masked fields.
 4. When the owner confirms Terminal setup is finished, run
    `scripts/dam/quantum doctor --online`. Report the accessible QPUs and the
    returned UTC query time. An offline installation check or simulation does
@@ -60,4 +60,4 @@ model only for undelivered reports. It never submits hardware work.
 
 Once setup is complete, suggest Bell simulation, available IBM QPUs when
 connected, or five-node QAOA Max-Cut. Explain that hardware execution is optional
-and that every completed run receives a downloadable Carbon HTML report.
+and that completed runs can produce a downloadable Carbon HTML report.
