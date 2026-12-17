@@ -77,6 +77,9 @@ def test_qaoa_requires_an_observed_sample(shots):
     ("4-node (3,0) (0,3) (2,1) (1,1)", (4, ((0, 3), (1, 2)))),
     ("2-node", (2, ((0, 1),))),
     ("3-node", (3, ((0, 1), (1, 2), (2, 0)))),
+    ("6 nodes", (6, ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0)))),
+    ("4 nodes (0,1) (1,2) (2,3)", (4, ((0, 1), (1, 2), (2, 3)))),
+    ("3-vertex", (3, ((0, 1), (1, 2), (2, 0)))),
 ])
 def test_graph_edges_remain_normalized_deduplicated_and_deterministic(description, expected):
     assert engine.parse_maxcut_graph(description) == expected
@@ -85,3 +88,8 @@ def test_graph_edges_remain_normalized_deduplicated_and_deterministic(descriptio
 def test_graph_edges_outside_the_declared_nodes_are_rejected():
     with pytest.raises(ValueError, match="between 0 and 3"):
         engine.parse_maxcut_graph("4-node (0,4)")
+
+
+def test_plural_node_count_outside_the_supported_range_is_rejected():
+    with pytest.raises(ValueError, match="2 to 8 nodes"):
+        engine.parse_maxcut_graph("9 nodes")
