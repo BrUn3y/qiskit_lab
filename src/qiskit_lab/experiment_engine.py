@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 _NODE_COUNT_PATTERN = re.compile(
-    r"\b(\d+)\s*(?:-?node|nodos?|vertices|v[eé]rtices|qubits?)\b", re.IGNORECASE
+    r"\b(\d+)\s*-?(?:nodes?|nodos?|vertex|v[eé]rtices?|qubits?)\b", re.IGNORECASE
 )
 _EDGE_PATTERN = re.compile(r"\(\s*(\d+)\s*[,;-]\s*(\d+)\s*\)")
 
