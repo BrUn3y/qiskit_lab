@@ -47,15 +47,21 @@ class QAOAExperimentResult:
 def parse_maxcut_graph(request: str) -> tuple[int, tuple[tuple[int, int], ...]]:
     """Parse a small graph or create a deterministic ring graph."""
     count_match = _NODE_COUNT_PATTERN.search(request)
-    node_count = int(count_match.group(1)) if count_match else 5
-    if not 2 <= node_count <= 8:
-        raise ValueError("The development QAOA engine supports graphs from 2 to 8 nodes.")
-
     parsed_edges = {
         (min(int(left), int(right)), max(int(left), int(right)))
         for left, right in _EDGE_PATTERN.findall(request)
         if int(left) != int(right)
     }
+    if count_match:
+        node_count = int(count_match.group(1))
+    elif parsed_edges:
+        # Without a declared count, the listed edges define the graph.
+        node_count = max(right for _, right in parsed_edges) + 1
+    else:
+        node_count = 5
+    if not 2 <= node_count <= 8:
+        raise ValueError("The development QAOA engine supports graphs from 2 to 8 nodes.")
+
     if parsed_edges:
         if any(node >= node_count for edge in parsed_edges for node in edge):
             raise ValueError(f"Every edge must reference nodes between 0 and {node_count - 1}.")
