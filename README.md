@@ -439,6 +439,8 @@ scripts/dam/quantum execute --example deutsch-jozsa --qubits 3
 scripts/dam/quantum qaoa --request 'QAOA Max-Cut on a 5-node graph'
 ```
 
+A QAOA request can list its edges instead, such as `'QAOA Max-Cut on (0,1) (1,2) (2,3)'`. Without a node count, the highest listed node sets the graph size.
+
 Grover uses two qubits and marked state `11`; Deutsch–Jozsa uses a balanced oracle. The model can develop other circuits and export them to QASM. The local simulator supports up to 20 qubits; memory grows exponentially, so this limit is not a resource guarantee. Joint counts preserve correlations between registers. Compare distributions for the same circuit and register order. Artifacts are saved in `artifacts/dam/<run>/`.
 
 See the [experiment validation reference](docs/experiment-validation.md) for
